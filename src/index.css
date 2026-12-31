@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --forest: #173b29;
+  --botanical: #477a42;
+  --cream: #f8f1e3;
+  --cream-deep: #f0e6d2;
+  --citrus: #e9c65b;
+  --orange: #e98b42;
+  --charcoal: #28251f;
+  --font-serif: 'Playfair Display', 'Noto Serif Devanagari', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--cream);
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--charcoal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--forest);
+    color: var(--cream);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+/* Nepali optical adjustment for graceful vertical rhythm */
+html[lang='ne'] .font-editorial {
+  line-height: 1.24;
+  letter-spacing: 0em;
+}
+
+html[lang='ne'] .hero-title {
+  line-height: 1.22;
+}
+
+/* Editorial scroll reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle line arrow motion */
+.arrow-link .arrow-glyph {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.arrow-link:hover .arrow-glyph {
+  transform: translateX(4px);
+}
+
+.arrow-link-up .arrow-glyph {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.arrow-link-up:hover .arrow-glyph {
+  transform: translate(3px, -3px);
+}
+
+/* Subtle hairline underline hover for nav links */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .arrow-link .arrow-glyph,
+  .arrow-link-up .arrow-glyph,
+  .nav-underline::after {
+    transition: none;
+  }
+}

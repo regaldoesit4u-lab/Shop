@@ -1,0 +1,6 @@
+{
+  "name": "Purnata Fruits Shop — Kathmandu, Nepal",
+  "description": "Fresh local and imported fruits, dry fruits, fresh juices, and bespoke fruit baskets at Nagarjun, Thapa Chowk, Kathmandu, with delivery across Nepal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
